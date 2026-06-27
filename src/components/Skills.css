@@ -1,0 +1,128 @@
+.skills {
+  padding: 6rem 0;
+  position: relative;
+}
+
+.skills__inner {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.skills__deco {
+  position: relative;
+  height: 260px;
+}
+
+.skills__star {
+  position: absolute;
+  color: var(--purple-light);
+  opacity: 0.7;
+  animation: float 4s ease-in-out infinite;
+}
+
+.skills__star--1 {
+  font-size: 1.6rem;
+  top: 10%;
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.skills__star--2 {
+  font-size: 0.9rem;
+  top: 55%;
+  left: 60%;
+  animation-delay: 1.2s;
+}
+
+.skills__star--3 {
+  font-size: 1.2rem;
+  top: 80%;
+  left: 15%;
+  animation-delay: 2.4s;
+}
+
+.skills__glow {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.2) 0%, transparent 70%);
+  top: 30%;
+  left: 10%;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.skill-box {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  border-radius: 6px;
+  padding: 1.1rem 1.25rem;
+  transition: border-color 0.2s;
+}
+
+.skill-box:hover {
+  border-color: var(--purple);
+}
+
+.skill-box__title {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--purple-light);
+  margin-bottom: 0.75rem;
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+
+.skill-box__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.skill-box__item {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.skill-box__dot {
+  color: var(--purple);
+  font-size: 0.7rem;
+}
+
+@media (max-width: 900px) {
+  .skills__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .skills__deco {
+    display: none;
+  }
+
+  .skills__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .skills__grid {
+    grid-template-columns: 1fr;
+  }
+}
