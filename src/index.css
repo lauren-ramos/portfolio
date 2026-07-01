@@ -114,3 +114,15 @@ button {
   border-color: var(--purple);
   color: #fff;
 }
+
+.btn--demo {
+  border-color: var(--purple);
+  background: var(--purple-glow);
+  color: var(--purple-light);
+}
+
+.btn--demo:hover {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+}

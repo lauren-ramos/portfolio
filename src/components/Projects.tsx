@@ -41,6 +41,11 @@ export default function Projects() {
                 <p className="project-card__desc">{project.description[lang]}</p>
 
                 <div className="project-card__actions">
+                  {project.demoUrl && (
+                    <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="btn btn--demo">
+                      {T.projects.demo} ↗
+                    </a>
+                  )}
                   {project.siteUrl && (
                     <a href={project.siteUrl} target="_blank" rel="noopener noreferrer" className="btn">
                       {T.projects.site} ↔
