@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../contexts/LanguageContext'
+import ReplicaButton from './ReplicaButton'
+import GalleryButton from './GalleryButton'
 import { projects } from '../data/projects'
 import './Projects.css'
 
@@ -45,6 +47,12 @@ export default function Projects() {
                     <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="btn btn--demo">
                       {T.projects.demo} ↗
                     </a>
+                  )}
+                  {project.gallery && (
+                    <GalleryButton images={project.gallery} title={project.title} />
+                  )}
+                  {project.replicaUrl && (
+                    <ReplicaButton url={project.replicaUrl} title={project.title} />
                   )}
                   {project.siteUrl && (
                     <a href={project.siteUrl} target="_blank" rel="noopener noreferrer" className="btn">

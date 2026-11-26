@@ -1,0 +1,75 @@
+.replica {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  padding: 2vh 2vw;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.replica__window {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  background: #0f0f1a;
+}
+
+.replica__bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  color: #fff;
+  font-size: 13px;
+}
+
+.replica__bar span {
+  flex: 1;
+}
+
+.replica__bar a {
+  color: inherit;
+  white-space: nowrap;
+}
+
+.replica__bar button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.replica iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.gallery {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 8px;
+}
+
+.gallery img {
+  flex: 1;
+  min-width: 0;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.gallery button {
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 36px;
+  cursor: pointer;
+}

@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../contexts/LanguageContext'
+import ReplicaButton from '../components/ReplicaButton'
+import GalleryButton from '../components/GalleryButton'
 import { projects } from '../data/projects'
 import './AllProjects.css'
 
@@ -26,6 +28,12 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
         <h3 className="ap-card__title">{project.title}</h3>
         <p className="ap-card__desc">{project.description[lang]}</p>
         <div className="ap-card__actions">
+          {project.gallery && (
+            <GalleryButton images={project.gallery} title={project.title} />
+          )}
+          {project.replicaUrl && (
+            <ReplicaButton url={project.replicaUrl} title={project.title} />
+          )}
           {project.siteUrl && (
             <a href={project.siteUrl} target="_blank" rel="noopener noreferrer" className="btn">
               {T.projects.site} ↔
