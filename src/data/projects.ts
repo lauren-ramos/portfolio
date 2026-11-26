@@ -25,7 +25,7 @@ export const projects: Project[] = [
     siteUrl: 'https://obrabot-demo.vercel.app/',
     repoUrl: 'https://github.com/lauren-ramos/obrabot',
     category: 'complete',
-    featured: true,
+    featured: false,
   },
   {
     image: '/analise-curriculo.png',
@@ -39,7 +39,7 @@ export const projects: Project[] = [
     siteUrl: 'https://analise-de-curriculo-demo.vercel.app/',
     repoUrl: 'https://github.com/lauren-ramos/analise-curriculo',
     category: 'complete',
-    featured: true,
+    featured: false,
   },
   {
     image: '/relatorio-semanal.png',
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     siteUrl: 'https://relatorios-semanais-demo.vercel.app/',
     repoUrl: 'https://github.com/lauren-ramos/relat-rios-semanais',
     category: 'small',
-    featured: true,
+    featured: false,
   },
   {
     image: '/rdf.png',
@@ -161,7 +161,7 @@ export const projects: Project[] = [
       es: 'ERP de alquiler de equipos: clientes, propuestas y contratos, flota y herramientas, cotizaciones, órdenes de compra, finanzas y aprobaciones.',
     },
     category: 'complete',
-    featured: false,
+    featured: true,
   },
   {
     tags: ['Next.js', 'TypeScript', 'Supabase', 'Clerk', 'React Flow'],
@@ -174,43 +174,46 @@ export const projects: Project[] = [
       es: 'Plataforma de gestión de puestos, vacantes y colaboradores, con control de permisos y exportación a PDF y Excel.',
     },
     category: 'complete',
-    featured: false,
+    featured: true,
   },
   {
     tags: ['React', 'Vite', 'Supabase', 'dnd-kit', 'ExcelJS'],
     title: 'Programação Industrial',
     replicaUrl: '/demos/programacao-industrial/index.html',
+    image: '/prints/capas/programacao-industrial.jpg',
     description: {
       pt: 'Programação de produção por setor, com quadros de arrastar e soltar, metas diárias, justificativas e plano de corte de aço.',
       en: 'Production scheduling by sector, with drag-and-drop boards, daily targets, delay justifications and steel cutting plans.',
       es: 'Programación de producción por sector, con tableros de arrastrar y soltar, metas diarias, justificaciones y plan de corte de acero.',
     },
     category: 'complete',
-    featured: false,
+    featured: true,
   },
   {
     tags: ['Next.js', 'TypeScript', 'Supabase', 'Leaflet', 'FullCalendar'],
     title: 'Gestão de Frota e Ativos',
     replicaUrl: '/demos/frota/index.html',
+    image: '/prints/capas/frota.jpg',
     description: {
       pt: 'Gestão de frota e obras: agenda de atividades, vistorias com fotos e assinatura, manutenção, rastreamento em mapa e relatórios.',
       en: 'Fleet and site management: activity calendar, inspections with photos and signature, maintenance, map tracking and reports.',
       es: 'Gestión de flota y obras: agenda de actividades, inspecciones con fotos y firma, mantenimiento, rastreo en mapa e informes.',
     },
     category: 'complete',
-    featured: false,
+    featured: true,
   },
   {
     tags: ['Next.js', 'TypeScript', 'Supabase', 'ECharts', 'jsPDF'],
     title: 'RDO — Relatório Diário de Obra',
     replicaUrl: '/demos/rdo/index.html',
+    image: '/prints/capas/rdo.jpg',
     description: {
       pt: 'Registro diário de obra com equipe, atividades e clima, assinatura digital, fluxo de aprovação, indicadores e geração de PDF.',
       en: 'Daily construction log with crew, activities and weather, digital signature, approval flow, indicators and PDF generation.',
       es: 'Registro diario de obra con equipo, actividades y clima, firma digital, flujo de aprobación, indicadores y generación de PDF.',
     },
     category: 'complete',
-    featured: false,
+    featured: true,
   },
   {
     tags: ['Next.js', 'TypeScript', 'Supabase', 'Recharts'],
@@ -381,13 +384,14 @@ export const projects: Project[] = [
     tags: ['JavaScript', 'Three.js', 'Vite', 'API Plannix'],
     title: 'CargoFlow 3D',
     replicaUrl: '/demos/cargoflow/index.html',
+    image: '/prints/capas/cargoflow.jpg',
     description: {
       pt: 'Planejador de cargas 3D para peças pré-moldadas, das obras até a montagem da carga no caminhão.',
       en: '3D load planner for precast parts, from project data to arranging the truck load.',
       es: 'Planificador de cargas 3D para piezas prefabricadas, desde las obras hasta el armado de la carga en el camión.',
     },
     category: 'complete',
-    featured: false,
+    featured: true,
   },
   {
     tags: ['Python', 'AutoLISP', 'ZWCAD', 'API Plannix'],
@@ -544,3 +548,17 @@ export const projects: Project[] = [
     featured: false,
   },
 ]
+
+// maiores sistemas, na ordem em que aparecem em destaque
+const featuredOrder = [
+  'Gestão de Postos de Trabalho',
+  'ERP de Locação de Equipamentos',
+  'Gestão de Frota e Ativos',
+  'Programação Industrial',
+  'RDO — Relatório Diário de Obra',
+  'CargoFlow 3D',
+]
+
+export const featuredProjects = projects
+  .filter((p) => p.featured)
+  .sort((a, b) => featuredOrder.indexOf(a.title) - featuredOrder.indexOf(b.title))

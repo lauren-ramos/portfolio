@@ -7,10 +7,10 @@ export default function Skills() {
 
   const skillCategories = [
     { title: categories.languages, items: spokenLanguages },
-    { title: categories.databases, items: ['supabase', 'neon', 'sql', 'postgresql'] },
-    { title: categories.devLanguages, items: ['typescript', 'javascript', 'html', 'css', 'java'] },
+    { title: categories.databases, items: ['supabase', 'neon', 'sql', 'postgresql', 'sqlite', 'prisma'] },
+    { title: categories.devLanguages, items: ['typescript', 'javascript', 'python', 'kotlin', 'java', 'html', 'css'] },
     { title: categories.tools, items: ['vscode', 'figma', 'canva', 'vercel', 'git', 'github'] },
-    { title: categories.frameworks, items: ['react', 'node.js'] },
+    { title: categories.frameworks, items: ['react', 'next.js', 'vite', 'node.js', 'express', 'react native / expo'] },
   ]
 
   return (
